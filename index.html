@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101318" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TFT Coach" />
+  <script src="local-guard.js"></script>
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <title>Đội Hình Xưởng — TFT Coach</title>
+  <link rel="preconnect" href="https://ddragon.leagueoflegends.com" />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="recommendations.css" />
+  <link rel="stylesheet" href="meta.css" />
+  <link rel="stylesheet" href="mobile.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Đội Hình Xưởng">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span class="brand-copy"><b>ĐỘI HÌNH</b><small>XƯỞNG CHIẾN THUẬT</small></span>
+      </a>
+      <div class="side-label">KHÔNG GIAN CỦA BẠN</div>
+      <nav class="nav-list" aria-label="Điều hướng chính">
+        <button class="nav-item active" data-view="planner"><span class="nav-icon">⌘</span><span>Xây đội hình</span><span class="nav-count">01</span></button>
+        <button class="nav-item" data-view="meta"><span class="nav-icon">♜</span><span>Bài meta &amp; lối đánh</span></button>
+        <button class="nav-item" data-view="champions"><span class="nav-icon">◈</span><span>Kho tướng</span></button>
+        <button class="nav-item" data-view="matches"><span class="nav-icon">▤</span><span>Phân tích trận</span></button>
+        <button class="nav-item" data-view="coach"><span class="nav-icon">✳</span><span>HLV AI</span><span class="nav-new">BETA</span></button>
+      </nav>
+      <div class="sidebar-spacer"></div>
+      <div class="patch-card">
+        <div class="patch-top"><span class="live-dot"></span><span>DỮ LIỆU TƯỚNG</span><span class="patch-arrow">↗</span></div>
+        <strong id="patchVersion">Đang đồng bộ…</strong>
+        <p id="patchStatus">Đang lấy dữ liệu từ Data Dragon</p>
+        <button class="text-button" id="refreshData">↻ &nbsp; Cập nhật dữ liệu</button>
+      </div>
+      <div class="account-row"><div class="avatar">T</div><div class="account-copy"><b>Chiến thuật gia</b><small>Hồ sơ cá nhân</small></div><button class="more-button" aria-label="Tuỳ chọn">···</button></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="crumb"><span>KHÔNG GIAN CHIẾN THUẬT</span><i>/</i><b id="breadcrumb">Xây đội hình</b></div>
+        <div class="top-actions"><div class="connection"><span class="live-dot"></span><span>Data Dragon</span></div><button class="icon-button" id="helpButton" aria-label="Trợ giúp">?</button><button class="icon-button" id="logoutButton" aria-label="Đăng xuất" title="Đăng xuất">↪</button><div class="mini-avatar">T</div></div>
+      </header>
+
+      <section class="view active-view" id="plannerView">
+        <div class="page-heading">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> PHÒNG CHIẾN THUẬT <span class="eyebrow-muted">/ SET HIỆN HÀNH</span></div><h1>Đánh bài <em>có ý đồ.</em></h1><p class="heading-sub">Lắp đội hình, thử các khung bài và giữ lại ý tưởng tốt nhất của bạn.</p></div>
+          <button class="primary-button" id="newBoardButton"><span>＋</span> Đội hình mới</button>
+        </div>
+
+        <div class="workspace-grid">
+          <section class="panel board-panel">
+            <div class="panel-heading board-heading">
+              <div><div class="section-kicker">BÀI ĐANG XÂY <span class="tiny-dot"></span></div><h2><input id="boardName" value="Bài leo rank của tôi" maxlength="32" aria-label="Tên đội hình" /></h2></div>
+              <div class="board-tools"><span class="level-chip"><span class="level-gem">◆</span> CẤP <b id="boardLevel">8</b></span><button class="square-button" id="saveBoardButton" title="Lưu đội hình">▣</button><button class="square-button" id="clearBoardButton" title="Xoá đội hình">↺</button></div>
+            </div>
+            <div class="board-summary"><span><b id="unitCount">0</b> / 10 tướng</span><span class="summary-separator"></span><span>Tổng giá <b id="boardCost">0</b> vàng</span><span class="board-hint">Chọn tướng bên phải để thêm vào bàn</span></div>
+            <div class="board-wrap">
+              <div class="board-grid" id="boardGrid" aria-label="Bàn cờ đội hình"></div>
+              <div class="board-watermark">TFT <span>·</span> TEAM PLANNER</div>
+            </div>
+            <div class="board-footer"><div class="synergy-title"><span class="synergy-symbol">✳</span><b>NHỊP ĐỘ ĐỘI HÌNH</b><span class="muted-text">phân bố giá tướng</span></div><div class="economy-bar"><div><span>Tướng 1–2 vàng</span><b id="lowCostCount">0</b></div><div><span>Tướng 3 vàng</span><b id="midCostCount">0</b></div><div><span>Tướng 4+ vàng</span><b id="highCostCount">0</b></div></div><div class="trait-board-heading"><span class="synergy-symbol">⌘</span><b>TỘC / HỆ TRÊN BÀN</b><span class="active-trait-count" id="activeTraitCount">0 đang kích hoạt</span></div><div class="trait-board-list" id="traitBoardList"><div class="trait-empty">Thêm tướng để xem các mốc tộc/hệ.</div></div><div class="trait-footnote" id="traitFootnote">Dữ liệu tộc/hệ Set 19 · mốc trong game có thể thay đổi theo bản cập nhật.</div></div>
+          </section>
+
+          <section class="panel roster-panel">
+            <div class="panel-heading roster-heading"><div><div class="section-kicker">KHÁM PHÁ SET</div><h2>Chọn quân cờ</h2></div><button class="filter-button" id="showAllChampions">Tất cả <span>↗</span></button></div>
+            <label class="search-box"><span>⌕</span><input id="championSearch" type="search" placeholder="Tìm tướng…" autocomplete="off" /><kbd>/</kbd></label>
+            <div class="cost-filters" id="costFilters"><button class="filter-chip selected" data-cost="all">Tất cả</button><button class="filter-chip" data-cost="1">1 vàng</button><button class="filter-chip" data-cost="2">2 vàng</button><button class="filter-chip" data-cost="3">3 vàng</button><button class="filter-chip" data-cost="4">4 vàng</button><button class="filter-chip" data-cost="5+">5+ vàng</button></div>
+            <div class="champion-list" id="quickRoster"><div class="loading-state"><span class="spinner"></span>Đang tải danh sách tướng</div></div>
+            <div class="roster-foot"><span><span class="live-dot"></span> Dữ liệu tướng đang hoạt động</span><span id="rosterCount">—</span></div>
+          </section>
+        </div>
+
+        <div class="lower-grid">
+          <section class="panel coach-prompt"><div class="coach-orbit"><span>✳</span></div><div class="coach-text"><div class="section-kicker">GÓC NHÌN CHIẾN THUẬT</div><h3>Đội hình mạnh cần có <em>kế hoạch.</em></h3><p>Đưa tướng lên bàn để nhận nhận xét về nhịp độ và phân bổ vàng. HLV sẽ giải thích lý do, để bạn tự chọn hướng đánh.</p></div><button class="outline-button" data-open-view="coach">Hỏi HLV AI <span>↗</span></button></section>
+          <section class="panel saved-panel"><div class="saved-heading"><div><div class="section-kicker">THƯ VIỆN CỦA BẠN</div><h3>Đội hình đã lưu</h3></div><span class="saved-number" id="savedCount">0</span></div><div id="savedBoards" class="saved-list"><div class="empty-saved">Đội hình bạn lưu sẽ xuất hiện ở đây.</div></div></section>
+        </div>
+        <section class="panel recommendations-panel"><div class="recommendation-heading"><div><div class="section-kicker">GỢI Ý THEO SYNERGY</div><h3>Đội hình phù hợp với bàn của bạn.</h3><p>Gợi ý sẽ ưu tiên các bài có tướng trùng với đội hình hiện tại và các mốc tộc/hệ đang gần đạt.</p></div><span class="recommendation-label">META 19.2 · SNAPSHOT</span></div><div class="recommendation-cards" id="recommendations"><div class="loading-state"><span class="spinner"></span>Đang ghép bài theo synergy</div></div></section>
+        <footer class="page-foot"><span>Đội Hình Xưởng là công cụ cộng đồng, không thuộc Riot Games.</span><button id="policyLink">Dữ liệu &amp; giới hạn sản phẩm <span>↗</span></button></footer>
+      </section>
+
+      <section class="view" id="metaView">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> META SET 19 · PATCH 19.2</div><h1>Bài meta &amp; <em>lối đánh.</em></h1><p class="heading-sub">Chọn bài theo điều kiện, xem từng mốc và nạp đội hình để tập trước.</p></div><span class="result-pill">Snapshot ngày 21/12/2026</span></div>
+        <div class="meta-layout"><section><div class="meta-intro"><span class="meta-orbit">✳</span><div><b>Gợi ý theo dữ liệu trận đã chơi</b><p>Bảng dưới là một snapshot tham khảo bản 19.2. Xếp hạng thay đổi theo máy chủ, thời gian và cỡ mẫu; hãy chọn bài hợp đồ khởi đầu và quân bạn thấy trong shop.</p></div><a href="https://tftdesk.com/en/comps/manager-fast-9/" target="_blank" rel="noreferrer">Nguồn snapshot ↗</a></div><div class="meta-card-list" id="metaCards"><div class="loading-state"><span class="spinner"></span>Đang tải bài meta</div></div></section><aside class="panel playbook-panel" id="playbookPanel"><div class="playbook-empty"><div class="coach-orbit">✳</div><div class="section-kicker">HUẤN LUYỆN TỪNG BƯỚC</div><h3>Chọn đội hình để mở lộ trình.</h3><p>HLV sẽ đưa ra điều kiện nên chơi, khung đầu trận, nhịp lên cấp, chủ lực và cách xếp bàn.</p></div></aside></div>
+        <footer class="page-foot"><span>Dữ liệu đội hình meta là snapshot cộng đồng, không phải cam kết thắng trận.</span><button id="policyLink5">Cách đọc cỡ mẫu <span>↗</span></button></footer>
+      </section>
+
+      <section class="view" id="championsView">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> TỪ ĐIỂN SET HIỆN HÀNH</div><h1>Kho <em>tướng.</em></h1><p class="heading-sub">Tra cứu tên, giá vàng và hình đại diện từ dữ liệu Data Dragon.</p></div><span class="result-pill" id="fullRosterCount">Đang đồng bộ…</span></div>
+        <div class="panel full-roster-panel"><div class="full-roster-toolbar"><label class="search-box wide-search"><span>⌕</span><input id="fullSearch" type="search" placeholder="Tìm tướng theo tên…" /><kbd>/</kbd></label><div class="cost-filters full-filters" id="fullCostFilters"><button class="filter-chip selected" data-cost="all">Tất cả</button><button class="filter-chip" data-cost="1">1 vàng</button><button class="filter-chip" data-cost="2">2 vàng</button><button class="filter-chip" data-cost="3">3 vàng</button><button class="filter-chip" data-cost="4">4 vàng</button><button class="filter-chip" data-cost="5+">5+ vàng</button></div></div><div class="full-roster" id="fullRoster"><div class="loading-state"><span class="spinner"></span>Đang đồng bộ dữ liệu</div></div></div>
+        <footer class="page-foot"><span>Chi tiết kỹ năng, hệ/tộc và chỉ số cân bằng có thể thay đổi theo bản cập nhật.</span><button id="policyLink2">Nguồn dữ liệu <span>↗</span></button></footer>
+      </section>
+
+      <section class="view" id="matchesView">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> REVIEW SAU TRẬN</div><h1>Học từ <em>ván đấu.</em></h1><p class="heading-sub">Ghi kết quả và nhận gợi ý cải thiện qua từng trận đã kết thúc.</p></div><span class="safe-pill"><span class="safe-icon">✓</span> PHÂN TÍCH SAU TRẬN</span></div>
+        <div class="match-layout"><section class="panel match-form-panel"><div class="section-kicker">NHẬP KẾT QUẢ GẦN NHẤT</div><h2>Trận đấu của bạn</h2><p class="form-intro">Bản demo lưu dữ liệu trong trình duyệt. Tự nhập thứ hạng và cấp độ cuối trận để nhận phân tích.</p><div class="form-grid"><label class="field-label">THỨ HẠNG CUỐI TRẬN<select id="placement"><option value="1">#1 · Chiến thắng</option><option value="2">#2</option><option value="3">#3</option><option value="4">#4</option><option value="5">#5</option><option value="6">#6</option><option value="7">#7</option><option value="8">#8</option></select></label><label class="field-label">CẤP ĐỘ CUỐI TRẬN<select id="matchLevel"><option>8</option><option>9</option><option>7</option><option>6</option><option>10</option></select></label><label class="field-label">VÒNG BỊ LOẠI (NẾU CÓ)<input id="matchRound" placeholder="Ví dụ: 5-2" maxlength="8" /></label><label class="field-label">ĐỘI HÌNH LẤY TỪ<input id="matchTeam" value="Đội hình đang xây" maxlength="32" /></label></div><label class="field-label note-label">GHI CHÚ CHO HLV<textarea id="matchNotes" rows="3" placeholder="Điều gì khiến bạn phân vân? Ví dụ: lên cấp muộn, thiếu đồ tank…"></textarea></label><button class="primary-button form-submit" id="analyzeMatch"><span>✳</span> Phân tích trận đấu</button><div class="analysis-result" id="analysisResult" hidden></div></section><aside class="match-side"><div class="panel privacy-panel"><div class="privacy-mark">⌁</div><div class="section-kicker">QUYỀN RIÊNG TƯ</div><h3>Trận đấu vẫn ở trên máy bạn.</h3><p>Dữ liệu bạn nhập được lưu cục bộ trong trình duyệt, không được gửi đến máy chủ.</p><div class="privacy-divider"></div><div class="privacy-point"><span>01</span>Không kết nối vào trận đang chơi</div><div class="privacy-point"><span>02</span>Không theo dõi đội hình đối thủ</div><div class="privacy-point"><span>03</span>Phân tích để học sau trận</div></div><div class="panel history-panel"><div class="saved-heading"><div><div class="section-kicker">NHẬT KÝ</div><h3>Trận gần đây</h3></div><button id="clearMatches" class="subtle-button">Xoá</button></div><div id="matchHistory" class="match-history"><div class="empty-saved">Chưa có trận nào được lưu.</div></div></div></aside></div>
+        <footer class="page-foot"><span>Đồng bộ Riot ID yêu cầu RSO và API key được Riot cấp, đặt an toàn ở backend.</span><button id="policyLink3">Xem giới hạn tích hợp <span>↗</span></button></footer>
+      </section>
+
+      <section class="view" id="coachView">
+        <div class="page-heading compact-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> TRỢ LÝ CHIẾN THUẬT</div><h1>Hỏi <em>HLV.</em></h1><p class="heading-sub">Một góc nhìn thứ hai để bạn cân nhắc nước đi tiếp theo.</p></div><span class="coach-status"><span class="status-spark">✳</span> CHẾ ĐỘ HƯỚNG DẪN</span></div>
+        <div class="coach-layout"><section class="panel chat-panel"><div class="chat-top"><div class="coach-avatar">✳</div><div><b>HLV Chiến Thuật</b><small><span class="live-dot"></span> Sẵn sàng xem đội hình</small></div><span class="local-badge" id="coachModeBadge">HLV CỤC BỘ</span></div><label class="ai-consent" id="aiConsentRow" hidden><input id="useOnlineAI" type="checkbox" /> Dùng AI online <small id="aiConsentNote">Câu hỏi và ngữ cảnh bàn cờ được gửi qua server; API có thể tính phí.</small></label><div class="chat-messages" id="chatMessages"><div class="message coach-message"><div class="message-avatar">✳</div><div><div class="message-label">HLV CHIẾN THUẬT</div><p>Chào bạn. Mình có thể xem đội hình đang dựng, giải thích nhịp độ theo giá tướng, hoặc cùng bạn ôn lại một ván đã chơi. Bạn muốn bắt đầu từ đâu?</p></div></div><div class="quick-prompts"><button data-prompt="Đánh giá đội hình hiện tại của tôi">Đánh giá đội hình</button><button data-prompt="Tôi nên chơi reroll hay lên cấp?">Reroll hay lên cấp?</button><button data-prompt="Hướng dẫn tôi cách lưu và phân tích trận">Hướng dẫn sử dụng</button></div></div><form id="chatForm" class="chat-input-row"><input id="chatInput" placeholder="Hỏi về đội hình của bạn…" autocomplete="off" /><button type="submit" aria-label="Gửi câu hỏi">↑</button></form><div class="chat-disclaimer" id="chatDisclaimer">HLV đang dùng quy tắc cục bộ. AI online chỉ bật khi admin cấu hình API key và bạn chọn dùng.</div></section><aside class="coach-aside"><div class="panel coach-context"><div class="section-kicker">NGỮ CẢNH HIỆN TẠI</div><h3>Bàn cờ của bạn</h3><div class="context-stat"><span>Số tướng</span><b id="coachUnitCount">0 / 10</b></div><div class="context-stat"><span>Giá trung bình</span><b id="coachAverageCost">—</b></div><div class="context-stat"><span>Nhóm giá cao (4+)</span><b id="coachHighCost">0</b></div><button class="outline-button context-button" data-open-view="planner">Mở bàn cờ <span>↗</span></button></div><div class="panel coach-principles"><div class="section-kicker">CÁCH HLV GIÚP BẠN</div><div class="principle-row"><span>01</span><div><b>Giải thích</b><p>Vì sao nhịp đội hình đang ổn hoặc lệch.</p></div></div><div class="principle-row"><span>02</span><div><b>Đưa lựa chọn</b><p>Để bạn tự cân nhắc hướng chơi.</p></div></div><div class="principle-row"><span>03</span><div><b>Ôn lại sau trận</b><p>Nhìn lại quyết định và bài học.</p></div></div></div></aside></div>
+        <footer class="page-foot"><span>Hướng dẫn chiến thuật tiền trận và review sau trận.</span><button id="policyLink4">Tìm hiểu thêm <span>↗</span></button></footer>
+      </section>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <dialog id="championDialog" class="champion-dialog"><button class="dialog-close" id="closeDialog" aria-label="Đóng">×</button><div id="dialogBody"></div></dialog>
+  <script src="pwa.js"></script>
+  <script src="set19-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
