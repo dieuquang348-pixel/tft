@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#101318" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="TFT Coach" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
+  <link rel="stylesheet" href="/access.css" />
+  <title>Đăng nhập · Đội Hình Xưởng</title>
+</head>
+<body>
+  <main class="access-shell">
+    <section class="access-card">
+      <a class="access-brand" href="/" aria-label="Đội Hình Xưởng"><span class="access-mark">✳</span><span><b>ĐỘI HÌNH XƯỞNG</b><small>TFT COACH · PRIVATE ACCESS</small></span></a>
+      <div class="access-eyebrow">CỔNG TRUY CẬP THIẾT BỊ</div>
+      <h1>Xin quyền vào <em>chiến thuật.</em></h1>
+      <p class="access-lede">Mỗi trình duyệt tạo một mã riêng. Gửi mã này cho quản trị viên; sau khi được duyệt, thiết bị sẽ vào app bằng một lần chạm.</p>
+
+      <div class="device-code-panel">
+        <div><span>MÃ THIẾT BỊ CỦA BẠN</span><code id="deviceCode">Đang tạo mã…</code></div>
+        <button id="copyDeviceCode" class="secondary-button" type="button">Sao chép</button>
+      </div>
+      <label class="device-name-label" for="deviceName">Tên gợi nhớ <small>(tuỳ chọn)</small></label>
+      <input id="deviceName" class="access-input" maxlength="32" placeholder="Ví dụ: iPhone của tôi" autocomplete="off" />
+      <button id="requestAccess" class="primary-button" type="button">Gửi yêu cầu duyệt <span>↗</span></button>
+      <div class="access-status" id="accessStatus" role="status">Đang kiểm tra trạng thái thiết bị…</div>
+      <button id="enterApp" class="primary-button enter-button" type="button" hidden>Đã được duyệt · Vào app <span>→</span></button>
+
+      <div class="access-divider"><span>QUẢN TRỊ</span></div>
+      <button id="toggleAdmin" class="admin-toggle" type="button">Mở bảng duyệt của admin <span>＋</span></button>
+      <section class="admin-panel" id="adminPanel" hidden>
+        <label for="adminKey">Khoá quản trị</label>
+        <div class="admin-login-row"><input id="adminKey" class="access-input" type="password" autocomplete="current-password" placeholder="Khoá được đặt trên server" /><button id="adminLogin" class="secondary-button" type="button">Đăng nhập</button></div>
+        <div class="admin-status" id="adminStatus" role="status"></div>
+        <div class="admin-requests" id="adminRequests"></div>
+        <button id="reloadRequests" class="admin-reload" type="button" hidden>Tải lại danh sách</button>
+      </section>
+      <p class="access-footnote">Mã được lưu trên thiết bị/trình duyệt này. Xoá dữ liệu trình duyệt sẽ tạo mã mới và cần admin duyệt lại.</p>
+    </section>
+    <footer>Đội Hình Xưởng là app cộng đồng, không thuộc Riot Games.</footer>
+  </main>
+  <script src="/access.js"></script>
+</body>
+</html>
