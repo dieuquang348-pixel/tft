@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: tft-coach
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TFT_ADMIN_KEY
+        sync: false
+      - key: TFT_SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: OPENAI_MODEL
+        value: gpt-6.3-astra
